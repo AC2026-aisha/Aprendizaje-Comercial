@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso: Codificadores y Decodificadores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            padding: 10px 15px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #f0f0f0;
+            border-left-color: #667eea;
+            padding-left: 20px;
+        }
+
+        .nav-item.active {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            border-left-color: #764ba2;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .tech-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tech-card h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .decoder-card {
+            background: #f0f7ff;
+            border-left: 4px solid #764ba2;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .decoder-card h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+
+        .specs {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📺 Codificadores y Decodificadores</h1>
+            <p>Curso completo sobre tecnologías de compresión de video y audio</p>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>📚 Navegación</h3>
+                
+                <div class="nav-item active" onclick="showSection('introduccion')">
+                    Introducción
+                </div>
+
+                <h4 style="margin-top: 20px; color: #764ba2; font-size: 0.95em;">🎬 Tecnologías</h4>
+                <div class="nav-item" onclick="showSection('h264')">
+                    → H.264 (AVC)
+                </div>
+                <div class="nav-item" onclick="showSection('h265')">
+                    → H.265 (HEVC)
+                </div>
+                <div class="nav-item" onclick="showSection('vp9')">
+                    → VP9
+                </div>
+                <div class="nav-item" onclick="showSection('av1')">
+                    → AV1
+                </div>
+                <div class="nav-item" onclick="showSection('mpeg2')">
+                    → MPEG-2
+                </div>
+
+                <h4 style="margin-top: 20px; color: #764ba2; font-size: 0.95em;">🔧 Decodificadores</h4>
+                <div class="nav-item" onclick="showSection('hardware')">
+                    → Hardware
+                </div>
+                <div class="nav-item" onclick="showSection('software')">
+                    → Software
+                </div>
+                <div class="nav-item" onclick="showSection('hibridos')">
+                    → Híbridos
+                </div>
+
+                <h4 style="margin-top: 20px; color: #764ba2; font-size: 0.95em;">📊 Comparativas</h4>
+                <div class="nav-item" onclick="showSection('comparacion')">
+                    → Cuadro Comparativo
+                </div>
+                <div class="nav-item" onclick="showSection('aplicaciones')">
+                    → Aplicaciones
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- INTRODUCCIÓN -->
+                <div id="introduccion" class="section active">
+                    <h2>📖 Introducción</h2>
+                    <p>Los <span class="highlight">codificadores</span> y <span class="highlight">decodificadores</span> son componentes esenciales en la transmisión y almacenamiento de contenido multimedia.</p>
+
+                    <h3>¿Qué es un Codificador?</h3>
+                    <p>Un codificador (encoder) es un programa o dispositivo que comprime datos multimedia sin perder calidad significativa, reduciendo el tamaño de archivo para:</p>
+                    <ul>
+                        <li>Transmisión en streaming</li>
+                        <li>Almacenamiento eficiente</li>
+                        <li>Distribución de contenido</li>
+                        <li>Compatibilidad con diferentes dispositivos</li>
+                    </ul>
+
+                    <h3>¿Qué es un Decodificador?</h3>
+                    <p>Un decodificador (decoder) realiza el proceso inverso, descomprimiendo el contenido para reproducirlo en dispositivos finales.</p>
+
+                    <h3>Flujo de Trabajo</h3>
+                    <div class="specs">
+                        Contenido Original → [CODIFICADOR] → Archivo Comprimido → [DECODIFICADOR] → Reproducción
+                    </div>
+                </div>
+
+                <!-- TECNOLOGÍAS -->
+                <div id="h264" class="section">
+                    <h2>H.264 (AVC - Advanced Video Coding)</h2>
+                    <div class="tech-card">
+                        <h4>📋 Características Principales</h4>
+                        <ul>
+                            <li><strong>Estándar:</strong> ITU-T H.264 / MPEG-4 Parte 10</li>
+                            <li><strong>Año de Lanzamiento:</strong> 2003</li>
+                            <li><strong>Compresión:</strong> ~50% más eficiente que MPEG-2</li>
+                            <li><strong>Uso Actual:</strong> Altamente difundido en streaming, TV digital, videoconferencias</li>
+                        </ul>
+                    </div>
+
+                    <h3>Especificaciones Técnicas</h3>
+                    <div class="specs">
+Resoluciones: Hasta 8K (8192×4320)
+Perfiles: Baseline, Main, High
+Niveles: 30 niveles diferentes
+Bitrate: Desde 64 kbps a varios Mbps
+Frame Rate: 23.976, 24, 25, 29.97, 30, 50, 59.94, 60 fps
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ Amplio soporte en dispositivos</li>
+                        <li>✅ Buena relación compresión/calidad</li>
+                        <li>✅ Bajo consumo de CPU</li>
+                        <li>✅ Compatible con plataformas legacy</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ Menor eficiencia que codificadores modernos</li>
+                        <li>❌ Mayor tamaño de archivo comparado con H.265</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>📺 Streaming (YouTube, Netflix, Zoom)</li>
+                        <li>📱 Video en smartphones</li>
+                        <li>🎥 Cámaras digitales</li>
+                        <li>📡 Televisión digital</li>
+                    </ul>
+                </div>
+
+                <div id="h265" class="section">
+                    <h2>H.265 (HEVC - High Efficiency Video Coding)</h2>
+                    <div class="tech-card">
+                        <h4>📋 Características Principales</h4>
+                        <ul>
+                            <li><strong>Estándar:</strong> ITU-T H.265 / MPEG-H Parte 2</li>
+                            <li><strong>Año de Lanzamiento:</strong> 2013</li>
+                            <li><strong>Compresión:</strong> ~50% más eficiente que H.264</li>
+                            <li><strong>Uso Actual:</strong> Streaming 4K, cinematografía digital</li>
+                        </ul>
+                    </div>
+
+                    <h3>Especificaciones Técnicas</h3>
+                    <div class="specs">
+Resoluciones: Hasta 8K (8192×4320) y superior
+Perfiles: Main, Main 10 (10-bit)
+Niveles: 13 niveles
+Bitrate: Más eficiente que H.264
+Color Spaces: ITU-R BT.601, BT.709, BT.2020
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ Compresión 50% mejor que H.264</li>
+                        <li>✅ Ideal para 4K y contenido de alta calidad</li>
+                        <li>✅ Soporte para HDR</li>
+                        <li>✅ Menor ancho de banda requerido</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ Mayores requisitos de CPU/GPU</li>
+                        <li>❌ Soporte limitado en dispositivos antiguos</li>
+                        <li>❌ Patentes y licencias complejas</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>📺 Streaming 4K (Netflix, Amazon Prime)</li>
+                        <li>🎬 Cine digital y producción profesional</li>
+                        <li>📡 Televisión digital terrestre</li>
+                        <li>🎮 Videojuegos con alta definición</li>
+                    </ul>
+                </div>
+
+                <div id="vp9" class="section">
+                    <h2>VP9</h2>
+                    <div class="tech-card">
+                        <h4>📋 Características Principales</h4>
+                        <ul>
+                            <li><strong>Desarrollador:</strong> Google</li>
+                            <li><strong>Año de Lanzamiento:</strong> 2013</li>
+                            <li><strong>Licencia:</strong> Código abierto (Royalty-free)</li>
+                            <li><strong>Compresión:</strong> Similar a H.265</li>
+                        </ul>
+                    </div>
+
+                    <h3>Especificaciones Técnicas</h3>
+                    <div class="specs">
+Resoluciones: Hasta 8K
+Bit Depth: 8, 10, 12 bits
+Color Spaces: YUV 4:2:0, 4:2:2, 4:4:4
+Perfiles: 4 perfiles disponibles
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ Código abierto y sin royalties</li>
+                        <li>✅ Buena compresión (comparable a H.265)</li>
+                        <li>✅ Excelente para web</li>
+                        <li>✅ Soporte en navegadores modernos</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ Encoding lento (requiere GPU)</li>
+                        <li>❌ No es tan rápido en decodificación</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>🌐 YouTube (especialmente 4K)</li>
+                        <li>📺 Streaming web</li>
+                        <li>🎮 Contenido online</li>
+                    </ul>
+                </div>
+
+                <div id="av1" class="section">
+                    <h2>AV1 (Alliance for Open Media Video Codec 1)</h2>
+                    <div class="tech-card">
+                        <h4>📋 Características Principales</h4>
+                        <ul>
+                            <li><strong>Desarrollador:</strong> Alliance for Open Media</li>
+                            <li><strong>Año de Lanzamiento:</strong> 2018</li>
+                            <li><strong>Licencia:</strong> Código abierto y royalty-free</li>
+                            <li><strong>Compresión:</strong> ~30% mejor que VP9</li>
+                        </ul>
+                    </div>
+
+                    <h3>Especificaciones Técnicas</h3>
+                    <div class="specs">
+Resoluciones: Hasta 8K y más
+Bit Depth: 8, 10, 12 bits
+HDR Completo: Sí (HDR10, HLG)
+Perfiles: 4 perfiles
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ Mejor compresión del mercado</li>
+                        <li>✅ Totalmente abierto (sin patentes restrictivas)</li>
+                        <li>✅ Soporta HDR nativo</li>
+                        <li>✅ Futuro del streaming web</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ Encoding extremadamente lento</li>
+                        <li>❌ Soporte todavía en desarrollo en algunos navegadores</li>
+                        <li>❌ Alto consumo de CPU/GPU</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>🌐 Próxima generación de streaming web</li>
+                        <li>🎬 Contenido 8K</li>
+                        <li>📺 Plataformas premium (YouTube, Netflix)</li>
+                    </ul>
+                </div>
+
+                <div id="mpeg2" class="section">
+                    <h2>MPEG-2</h2>
+                    <div class="tech-card">
+                        <h4>📋 Características Principales</h4>
+                        <ul>
+                            <li><strong>Estándar:</strong> ISO/IEC 13818-2</li>
+                            <li><strong>Año de Lanzamiento:</strong> 1995</li>
+                            <li><strong>Uso:</strong> Televisión digital terrestre, DVD</li>
+                            <li><strong>Estado:</strong> Legacy (en desuso en aplicaciones nuevas)</li>
+                        </ul>
+                    </div>
+
+                    <h3>Especificaciones Técnicas</h3>
+                    <div class="specs">
+Resoluciones: SD (720×480), HD parcial
+Bitrate: 4-15 Mbps típicamente
+Frame Rate: 23.976, 24, 25, 29.97, 30 fps
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ Ampliamente soportado en dispositivos antiguos</li>
+                        <li>✅ Estándar para DVD</li>
+                        <li>✅ Bajo consumo de CPU</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ Baja compresión comparada con modernos</li>
+                        <li>❌ No apto para HD o contenido moderno</li>
+                        <li>❌ Tamaños de archivo grandes</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>📀 DVD (arquitectura legacy)</li>
+                        <li>📡 Televisión analógica digital</li>
+                        <li>🎞️ Archivos de contenido antiguo</li>
+                    </ul>
+                </div>
+
+                <!-- DECODIFICADORES -->
+                <div id="hardware" class="section">
+                    <h2>🔧 Decodificadores Hardware</h2>
+                    <p>Los decodificadores hardware utilizan chips especializados para decodificar video de manera eficiente.</p>
+
+                    <div class="decoder-card">
+                        <h4>NVIDIA NVDEC</h4>
+                        <p><strong>Soporta:</strong> H.264, H.265, VP9, AV1</p>
+                        <p><strong>Dispositivos:</strong> GPUs NVIDIA (GeForce, Quadro)</p>
+                        <ul>
+                            <li>Descodificación sin usar CPU</li>
+                            <li>Bajo consumo de energía</li>
+                            <li>Múltiples decodificadores simultáneos</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>AMD VCE/VCN</h4>
+                        <p><strong>Soporta:</strong> H.264, H.265, VP9</p>
+                        <p><strong>Dispositivos:</strong> GPUs AMD (Radeon)</p>
+                        <ul>
+                            <li>Compatibilidad con múltiples codificadores</li>
+                            <li>Integración en APUs</li>
+                            <li>Soporte en Linux y Windows</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>Intel Quick Sync</h4>
+                        <p><strong>Soporta:</strong> H.264, H.265, VP9</p>
+                        <p><strong>Dispositivos:</strong> CPUs Intel 6ª Gen+</p>
+                        <ul>
+                            <li>Integrado en procesadores</li>
+                            <li>Bajo consumo energético</li>
+                            <li>Sin necesidad de GPU dedicada</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>MediaTek, Qualcomm, Apple</h4>
+                        <p><strong>Uso:</strong> Móviles y tablets</p>
+                        <ul>
+                            <li>Optimizado para dispositivos móviles</li>
+                            <li>Bajo consumo de batería</li>
+                            <li>Soporte para múltiples codificadores</li>
+                        </ul>
+                    </div>
+
+                    <h3>Ventajas del Decodificador Hardware</h3>
+                    <ul>
+                        <li>✅ Muy eficiente en energía</li>
+                        <li>✅ CPU libre para otras tareas</li>
+                        <li>✅ Mejor rendimiento en multitarea</li>
+                        <li>✅ Menor latencia</li>
+                    </ul>
+                </div>
+
+                <div id="software" class="section">
+                    <h2>💻 Decodificadores Software</h2>
+                    <p>Decodificadores ejecutados en CPU, sin componentes hardware especializados.</p>
+
+                    <div class="decoder-card">
+                        <h4>FFmpeg/libavcodec</h4>
+                        <p><strong>Licencia:</strong> LGPL/GPL</p>
+                        <p><strong>Soporta:</strong> Prácticamente todos los codificadores</p>
+                        <ul>
+                            <li>Código abierto y multiplataforma</li>
+                            <li>Herramienta estándar en la industria</li>
+                            <li>Amplia comunidad de desarrollo</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>VLC Media Player</h4>
+                        <p><strong>Licencia:</strong> GPL</p>
+                        <p><strong>Soporta:</strong> Todos los formatos comunes</p>
+                        <ul>
+                            <li>Interfaz amigable</li>
+                            <li>Sin necesidad de codecs externos</li>
+                            <li>Disponible en múltiples plataformas</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>libvpx (Google)</h4>
+                        <p><strong>Soporta:</strong> VP8, VP9</p>
+                        <ul>
+                            <li>Código abierto</li>
+                            <li>Optimizado para web</li>
+                            <li>Integrado en navegadores</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>libaom (AV1)</h4>
+                        <p><strong>Soporta:</strong> AV1</p>
+                        <ul>
+                            <li>Referencia oficial AV1</li>
+                            <li>Desarrollo activo</li>
+                            <li>Optimizaciones continuas</li>
+                        </ul>
+                    </div>
+
+                    <h3>Desventajas del Decodificador Software</h3>
+                    <ul>
+                        <li>❌ Mayor consumo de CPU</li>
+                        <li>❌ Consume batería en dispositivos móviles</li>
+                        <li>❌ Puede interferir con otras aplicaciones</li>
+                        <li>❌ Latencia potencialmente mayor</li>
+                    </ul>
+                </div>
+
+                <div id="hibridos" class="section">
+                    <h2>⚙️ Decodificadores Híbridos</h2>
+                    <p>Combinan decodificación hardware y software para máxima compatibilidad y rendimiento.</p>
+
+                    <h3>¿Cómo Funcionan?</h3>
+                    <ul>
+                        <li>🔄 Intenta usar hardware primero</li>
+                        <li>🔄 Fallback a software si hardware no disponible</li>
+                        <li>🔄 Optimización automática según recursos</li>
+                    </ul>
+
+                    <div class="decoder-card">
+                        <h4>Chromium/Chrome</h4>
+                        <p>Navegador que usa decodificadores hardware cuando están disponibles</p>
+                        <ul>
+                            <li>Soporte para NVDEC, AMD VCN, Intel Quick Sync</li>
+                            <li>Fallback a software si es necesario</li>
+                            <li>Configuración automática</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>Firefox</h4>
+                        <p>Soporte selectivo para decodificadores hardware</p>
+                        <ul>
+                            <li>Soporte NVIDIA NVDEC (recientemente)</li>
+                            <li>Configuración manual disponible</li>
+                            <li>Enfoque en compatibilidad</li>
+                        </ul>
+                    </div>
+
+                    <div class="decoder-card">
+                        <h4>Reproducción de Video en Streaming</h4>
+                        <ul>
+                            <li>Netflix, Amazon Prime: Híbrido automático</li>
+                            <li>YouTube: Híbrido según navegador</li>
+                            <li>Zoom: Híbrido para videoconferencias</li>
+                        </ul>
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ Máxima compatibilidad</li>
+                        <li>✅ Mejor rendimiento automático</li>
+                        <li>✅ Flexibilidad según dispositivo</li>
+                        <li>✅ Sin intervención del usuario</li>
+                    </ul>
+                </div>
+
+                <!-- COMPARATIVAS -->
+                <div id="comparacion" class="section">
+                    <h2>📊 Cuadro Comparativo de Codificadores</h2>
+                    
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Codificador</th>
+                                <th>Año</th>
+                                <th>Compresión</th>
+                                <th>Velocidad</th>
+                                <th>Soporte</th>
+                                <th>Licencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>MPEG-2</strong></td>
+                                <td>1995</td>
+                                <td>Baja</td>
+                                <td>⚡⚡⚡ Muy Rápido</td>
+                                <td>Muy Amplio (Legacy)</td>
+                                <td>Patentado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>H.264 (AVC)</strong></td>
+                                <td>2003</td>
+                                <td>Media</td>
+                                <td>⚡⚡ Rápido</td>
+                                <td>Universal</td>
+                                <td>Patentado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>VP9</strong></td>
+                                <td>2013</td>
+                                <td>Alta</td>
+                                <td>🐢 Lento</td>
+                                <td>Web/YouTube</td>
+                                <td>Royalty-free</td>
+                            </tr>
+                            <tr>
+                                <td><strong>H.265 (HEVC)</strong></td>
+                                <td>2013</td>
+                                <td>Alta</td>
+                                <td>🐢 Lento</td>
+                                <td>4K/Profesional</td>
+                                <td>Patentado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AV1</strong></td>
+                                <td>2018</td>
+                                <td>Muy Alta</td>
+                                <td>🐢 Muy Lento</td>
+                                <td>Creciente</td>
+                                <td>Royalty-free</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Decodificadores - Comparativa</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Ventajas</th>
+                                <th>Desventajas</th>
+                                <th>Uso Ideal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hardware</strong></td>
+                                <td>Eficiencia, CPU libre, bajo consumo</td>
+                                <td>Soporte limitado, costo</td>
+                                <td>Streaming, 4K, móviles</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Software</strong></td>
+                                <td>Universalmente compatible, flexible</td>
+                                <td>Alto consumo CPU, batería</td>
+                                <td>Compatibilidad máxima, edición</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Híbrido</strong></td>
+                                <td>Mejor de ambos mundos, automático</td>
+                                <td>Complejo implementar</td>
+                                <td>Aplicaciones profesionales</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="aplicaciones" class="section">
+                    <h2>🚀 Aplicaciones Prácticas</h2>
+
+                    <h3>📺 Streaming de Video</h3>
+                    <div class="tech-card">
+                        <h4>Netflix</h4>
+                        <ul>
+                            <li>Codificador: H.264, VP9, H.265</li>
+                            <li>Decodificador: Hardware cuando posible</li>
+                            <li>Adaptativo: Cambia bitrate según conexión</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-card">
+                        <h4>YouTube</h4>
+                        <ul>
+                            <li>Codificador: H.264 (SD/HD), VP9 (4K)</li>
+                            <li>Decodificador: Híbrido (Chrome preferencia NVDEC/Quick Sync)</li>
+                            <li>Múltiples bitrates para adaptabilidad</li>
+                        </ul>
+                    </div>
+
+                    <h3>🎮 Videojuegos</h3>
+                    <div class="tech-card">
+                        <h4>Cloud Gaming (GeForce Now, Xbox Cloud)</h4>
+                        <ul>
+                            <li>Codificador: H.264/H.265 en GPU servidor</li>
+                            <li>Decodificador: Hardware en cliente</li>
+                            <li>Latencia mínima crítica</li>
+                        </ul>
+                    </div>
+
+                    <h3>📞 Videoconferencias</h3>
+                    <div class="tech-card">
+                        <h4>Zoom, Teams, Google Meet</h4>
+                        <ul>
+                            <li>Codificador: H.264 principalmente</li>
+                            <li>Decodificador: Híbrido para eficiencia</li>
+                            <li>Bajo latencia (< 100ms)</li>
+                        </ul>
+                    </div>
+
+                    <h3>📡 Transmisión en Vivo</h3>
+                    <div class="tech-card">
+                        <h4>Twitch, Facebook Live</h4>
+                        <ul>
+                            <li>Codificador: H.264 (estándar de facto)</li>
+                            <li>Bitrate: 2.5-6 Mbps típicamente</li>
+                            <li>Baja latencia para interactividad</li>
+                        </ul>
+                    </div>
+
+                    <h3>📀 Televisión Digital</h3>
+                    <div class="tech-card">
+                        <h4>DVB-T2 (Europa)</h4>
+                        <ul>
+                            <li>Codificador: H.264/H.265</li>
+                            <li>Decodificador: Hardware (TV digital)</li>
+                            <li>Múltiples canales en único stream</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📚 Curso completo de Codificadores y Decodificadores</p>
+            <p>Última actualización: 24 de agosto de 2026</p>
+            <p><span class="badge">Educativo</span><span class="badge">Open Source</span><span class="badge">Actualizado</span></p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Desactivar todos los items de navegación
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Activar el item de navegación correspondiente
+            event.target.classList.add('active');
+
+            // Scroll suave
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        // Mostrar introducción al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            const introItem = document.querySelector('.nav-item');
+            if (introItem) {
+                introItem.click();
+            }
+        });
+    </script>
+</body>
+</html>
